@@ -40,6 +40,18 @@
       "source": "Source",
       "preview": "Aperçu",
       "items": {
+        "riliaka_engine": {
+          "title": "RILIAKA ENGINE",
+          "post": "Programmeur graphique (stagiaire)",
+          "description": [
+            "Conception et réalisation d'un moteur de rendu 3D avec gestion de lumière et ombrage dynamique",
+            "Éditeur de scène de base pour le moteur",
+            "Gestion des objets",
+            "Gestion des lumières",
+            "Manipulation de l'environnement (skybox, sun, grid)",
+            "Inspecteur et profiler de base"
+          ]
+        },
         "portfolio": {
           "title": "Portfolio Web",
           "post": "Développeur Frontend",
@@ -172,6 +184,11 @@
     "experiences": {
       "title": "Expériences et extras",
       "timeline": {
+        "riliaka_engine": {
+          "date": "Juin - Novembre 2026",
+          "title": "RILIAKA Engine",
+          "content": "Conception et réalisation d'un moteur de rendu 3D avec gestion des lumières et des ombrages dynamiques."
+        },
         "pilote_cloud_winedger": {
           "date": "Décembre 2025 - Mai 2026",
           "title": "Pilote360, Cloud SOIBY, Winedger",

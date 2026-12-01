@@ -36,9 +36,3 @@ coverage
 # Vitest
 __screenshots__/
 
-
-AGENTS.md
-CLAUDE.md
-.agents
-.cursor
-.gemini

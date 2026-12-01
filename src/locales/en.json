@@ -40,6 +40,18 @@
       "source": "Source",
       "preview": "Preview",
       "items": {
+        "riliaka_engine": {
+          "title": "RILIAKA ENGINE",
+          "post": "Graphics Programmer (Intern)",
+          "description": [
+            "Designed and built a 3D rendering engine with dynamic lighting and shading",
+            "Basic scene editor for the engine",
+            "Object management",
+            "Light management",
+            "Environment manipulation (skybox, sun, grid)",
+            "Basic inspector and profiler"
+          ]
+        },
         "portfolio": {
           "title": "Web Portfolio",
           "post": "Frontend Developer",
@@ -172,6 +184,11 @@
     "experiences": {
       "title": "Experiences and extra",
       "timeline": {
+        "riliaka_engine": {
+          "date": "June - November 2026",
+          "title": "RILIAKA Engine",
+          "content": "Designed and built a 3D rendering engine with dynamic lighting and shading management."
+        },
         "pilote_cloud_winedger": {
           "date": "December 2025 - May 2026",
           "title": "Pilote360, Cloud SOIBY, Winedger",

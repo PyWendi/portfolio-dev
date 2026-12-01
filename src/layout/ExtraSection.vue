@@ -6,6 +6,11 @@ import AnimatedList from '@/components/AnimatedList.vue';
 const { t } = useI18n()
 
 const timelineData = computed(() => [
+  {
+    date: t('sections.experiences.timeline.riliaka_engine.date'),
+    title: t('sections.experiences.timeline.riliaka_engine.title'),
+    content: t('sections.experiences.timeline.riliaka_engine.content')
+  },
   { 
     date: t('sections.experiences.timeline.pilote_cloud_winedger.date'), 
     title: t('sections.experiences.timeline.pilote_cloud_winedger.title'), 

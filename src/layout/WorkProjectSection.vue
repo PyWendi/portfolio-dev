@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ProjectCard from '@/components/ProjectCard.vue';
+import ProjectLightbox from '@/components/ProjectLightbox.vue';
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -19,11 +20,23 @@ import portfolioImg from '../assets/img/projects/portfolio.png';
 import mtpUrgencyImg from '../assets/img/projects/mtp-urgency.png';
 import callLawImg from '../assets/img/projects/call-law.png';
 import uaccemSiteImg from '../assets/img/projects/uaccem-website.png';
+import riliakaEngineImg from '../assets/img/projects/riliaka_engine.png';
 
 const { t, tm } = useI18n()
 
 // image: new URL('../assets/img/projects/sco_app.jpg', import.meta.url).href,
 const projects = computed(() => [
+    {
+        project_title: t('sections.projects.items.riliaka_engine.title'),
+        post: t('sections.projects.items.riliaka_engine.post'),
+        description: tm('sections.projects.items.riliaka_engine.description') as string[],
+        technos: ['OpenGL', 'C++', 'Xmake', 'Dear ImGui', 'Agile'],
+        source_url: "",
+        preview_url: "",
+        image: riliakaEngineImg,
+        with_source: false,
+        with_preview: false
+    },
     {
         project_title: t('sections.projects.items.portfolio.title'),
         post: t('sections.projects.items.portfolio.post'),
@@ -135,6 +148,12 @@ const projects = computed(() => [
         with_preview: false
     },
 ]);
+
+const lightboxIndex = ref<number | null>(null);
+
+function openLightbox(index: number) {
+    lightboxIndex.value = index;
+}
 </script>
 
 <template>
@@ -163,15 +182,25 @@ const projects = computed(() => [
                     :with_preview="project.with_preview"
                     :preview_url="project.preview_url"
                 >
-                    <img 
-                        class="w-full rounded-[5px] shadow-[0px_7px_10px_0px_#052e16]"
-                        :src="project.image" 
-                        alt="Project Image"
-                        loading="lazy"
+                    <button
+                        v-if="project.image"
+                        type="button"
+                        class="project-image-button w-full cursor-zoom-in"
+                        :aria-label="`Zoom ${project.project_title}`"
+                        @click="openLightbox(index)"
                     >
+                        <img 
+                            class="w-full rounded-[5px] shadow-[0px_7px_10px_0px_#052e16]"
+                            :src="project.image" 
+                            :alt="project.project_title"
+                            loading="lazy"
+                        >
+                    </button>
                 </ProjectCard>
             </SwiperSlide>
         </Swiper>
+
+        <ProjectLightbox v-model="lightboxIndex" :projects="projects" />
     </div>
 </template>
 
@@ -209,5 +238,11 @@ const projects = computed(() => [
 :deep(.swiper-button-next:hover),
 :deep(.swiper-button-prev:hover) {
   color: #16a34a;
+}
+
+.project-image-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
 }
 </style>
